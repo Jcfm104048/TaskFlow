@@ -1,0 +1,458 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="TaskFlow - A tua plataforma de organização pessoal e profissional.">
+
+    <meta name="theme-color" content="#087F91">
+
+    <title>TaskFlow | O teu espaço de produtividade</title>
+
+    <!-- FONTES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="CSS/global.css">
+    <link rel="stylesheet" href="CSS/index.css">
+
+    <link rel="stylesheet" href="CSS/auth.css">
+    <script src="JS/auth-guard.js"></script>
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+
+            <a href="index.html" class="brand">
+                <span class="brand-icon">T</span>
+
+                <span class="brand-name">
+                    Task<span>Flow</span>
+                </span>
+            </a>
+
+            <div class="sidebar-label">
+                ESPAÇO DE TRABALHO
+            </div>
+
+            <nav class="sidebar-navigation">
+
+                <a href="index.html" class="nav-link active">
+                    <span class="nav-icon">⌂</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="PAGINAS/Tarefas/tarefas.html" class="nav-link">
+                    <span class="nav-icon">☷</span>
+                    <span>Minhas tarefas</span>
+                </a>
+
+                <a href="PAGINAS/Calendário/calendario.html" class="nav-link">
+                    <span class="nav-icon">▦</span>
+                    <span>Calendário</span>
+                </a>
+
+                <a href="PAGINAS/Estatísticas/estatisticas.html" class="nav-link">
+    <span class="nav-icon">▥</span>
+    <span>Estatísticas</span>
+</a>
+
+            </nav>
+
+            <div class="sidebar-label">
+                PREFERÊNCIAS
+            </div>
+
+            <nav class="sidebar-navigation">
+
+                <a href="PAGINAS/Personalização/personalizacao.html"
+                    class="nav-link">
+                    <span class="nav-icon">✧</span>
+                    <span>Personalizar</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-message">
+                    <span>Pequenos passos.</span>
+                    <strong>Grandes conquistas.</strong>
+                    <span class="message-decoration">✦</span>
+                </div>
+
+                <div class="sidebar-footer">
+                    <span class="status-indicator"></span>
+                    <span>O teu espaço de produtividade</span>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
+
+            <!-- CABEÇALHO -->
+            <header class="topbar">
+
+                <div class="page-context">
+                    <span class="context-label">O TEU ESPAÇO</span>
+                    <span class="context-title">Dashboard</span>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button class="icon-button"
+                        id="theme-toggle"
+                        type="button"
+                        aria-label="Alternar tema"
+                        title="Alternar tema">
+                        ☾
+                    </button>
+
+                    <button class="icon-button notification-button"
+                        type="button"
+                        aria-label="Notificações">
+                        ♧
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <a href="PAGINAS/Personalização/personalizacao.html"
+                        class="profile-button"
+                        aria-label="Personalizar perfil">
+                        <span>JC</span>
+                    </a>
+
+                </div>
+
+            </header>
+
+
+            <!-- BOAS-VINDAS E ASSISTENTE -->
+            <section class="welcome-banner">
+
+                <div class="welcome-overlay"></div>
+
+                <div class="welcome-content">
+
+                    <span class="welcome-tag">
+                        O TEU DIA COMEÇA AQUI
+                    </span>
+
+                    <h1>
+                        Organiza o teu dia.
+                        <span>Conquista os teus objetivos.</span>
+                    </h1>
+
+                    <p>
+                        Cada tarefa concluída é mais um passo
+                        em direção ao que realmente importa.
+                    </p>
+
+                    <a href="PAGINAS/Tarefas/tarefas.html"
+                        class="welcome-button">
+                        Ir para as minhas tarefas
+                        <span>→</span>
+                    </a>
+
+                </div>
+
+                <!-- ASSISTENTE ESCOLHIDO -->
+                <div class="assistant-area" id="assistant-area">
+
+                    <img
+                        src="IMAGENS/Personagens/assistente-robo.png"
+                        alt="Assistente TaskFlow"
+                        class="assistant-avatar"
+                        id="assistant-avatar">
+
+                    <div class="assistant-message">
+
+                        <strong id="assistant-greeting">
+                            Olá! Bem-vindo à TaskFlow.
+                        </strong>
+
+                        <span id="assistant-daily-message">
+                            Vamos tornar este dia produtivo?
+                        </span>
+
+                        <div class="assistant-daily-summary">
+
+                            <span class="assistant-summary-item"
+                                id="assistant-pending">
+                                0 pendentes
+                            </span>
+
+                            <span class="assistant-summary-item"
+                                id="assistant-overdue">
+                                0 atrasadas
+                            </span>
+
+                            <span class="assistant-summary-item"
+                                id="assistant-completed">
+                                0 concluídas
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- RESUMO DO DIA -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-eyebrow">VISÃO GERAL</span>
+                        <h2>O teu progresso</h2>
+                    </div>
+
+                    <span class="section-date" id="current-date">
+                        A tua organização diária
+                    </span>
+
+                </div>
+
+                <div class="statistics-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon total-icon">☷</div>
+
+                        <div class="stat-information">
+                            <span>Total de tarefas</span>
+                            <strong id="dashboard-total">0</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon completed-icon">✓</div>
+
+                        <div class="stat-information">
+                            <span>Concluídas</span>
+                            <strong id="dashboard-completed">0</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon pending-icon">◷</div>
+
+                        <div class="stat-information">
+                            <span>Pendentes</span>
+                            <strong id="dashboard-pending">0</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="stat-card progress-card">
+
+                        <div class="progress-heading">
+                            <span>Progresso geral</span>
+                            <strong id="dashboard-percentage">0%</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill"
+                                id="dashboard-progress">
+                            </div>
+                        </div>
+
+                        <span class="progress-caption">
+                            O teu progresso começa com uma tarefa.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ÁREA DE ATIVIDADES -->
+            <section class="dashboard-section activity-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-eyebrow">ORGANIZAÇÃO</span>
+                        <h2>As tuas atividades</h2>
+                    </div>
+
+                    <a href="PAGINAS/Tarefas/tarefas.html"
+                        class="text-link">
+                        Ver todas as tarefas →
+                    </a>
+
+                </div>
+
+                <div class="activity-placeholder">
+
+                    <div class="activity-placeholder-icon">
+                        ✧
+                    </div>
+
+                    <h3>A tua produtividade começa aqui</h3>
+
+                    <p>
+                        Organiza as tuas atividades e acompanha
+                        cada conquista ao longo do dia.
+                    </p>
+
+                    <a href="PAGINAS/Tarefas/tarefas.html"
+                        class="activity-button">
+                        Criar a primeira tarefa
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- RODAPÉ -->
+            <footer class="main-footer">
+
+                <span>© 2026 TaskFlow</span>
+
+                <span>Organiza. Planeia. Conclui.</span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- BOTÃO FLUTUANTE DO ASSISTENTE -->
+    <button
+        type="button"
+        class="assistant-floating-button"
+        id="assistant-floating-button"
+        aria-label="Abrir assistente TaskFlow"
+        aria-expanded="false"
+        aria-controls="assistant-floating-panel">
+
+        <img
+            src="IMAGENS/Personagens/assistente-robo.png"
+            alt=""
+            id="assistant-floating-avatar">
+
+    </button>
+
+
+    <!-- PAINEL FLUTUANTE DO ASSISTENTE -->
+    <section
+        class="assistant-floating-panel"
+        id="assistant-floating-panel"
+        aria-label="Painel do assistente"
+        hidden>
+
+        <div class="assistant-panel-header">
+
+            <div>
+                <span class="section-eyebrow">O TEU COMPANHEIRO</span>
+                <h2 id="assistant-panel-name">Assistente TaskFlow</h2>
+            </div>
+
+            <button
+                type="button"
+                id="assistant-panel-close"
+                class="assistant-panel-close"
+                aria-label="Fechar assistente">
+                ×
+            </button>
+
+        </div>
+
+        <div class="assistant-panel-content">
+
+            <div class="assistant-panel-introduction">
+
+                <img
+                    src="IMAGENS/Personagens/assistente-robo.png"
+                    alt=""
+                    id="assistant-panel-avatar">
+
+                <div>
+                    <strong id="assistant-panel-greeting">
+                        Olá! Vamos organizar o teu dia?
+                    </strong>
+
+                    <p id="assistant-panel-date">
+                        Aqui está o teu resumo diário.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="assistant-panel-statistics">
+
+                <div>
+                    <span>Pendentes</span>
+                    <strong id="panel-pending-count">0</strong>
+                </div>
+
+                <div>
+                    <span>Atrasadas</span>
+                    <strong id="panel-overdue-count">0</strong>
+                </div>
+
+                <div>
+                    <span>Concluídas</span>
+                    <strong id="panel-completed-count">0</strong>
+                </div>
+
+            </div>
+
+            <div class="assistant-panel-priority">
+
+                <span class="section-eyebrow">ATENÇÃO</span>
+
+                <h3 id="assistant-priority-title">
+                    Tudo sob controlo!
+                </h3>
+
+                <p id="assistant-priority-message">
+                    Continua a organizar as tuas atividades.
+                </p>
+
+            </div>
+
+            <a
+                href="PAGINAS/Tarefas/tarefas.html"
+                class="assistant-panel-link">
+                Gerir as minhas tarefas →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- JAVASCRIPT GLOBAL -->
+    <script src="JS/global.js" defer></script>
+    <script src="JS/assistant.js" defer></script>
+
+</body>
+</html>

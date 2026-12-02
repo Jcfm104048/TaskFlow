@@ -1,0 +1,1363 @@
+
+/* =========================================
+   TASKFLOW — CALENDÁRIO
+   Design premium e responsivo
+========================================= */
+
+
+/* =========================================
+   1. ESTRUTURA GERAL
+========================================= */
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background: transparent;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 0 clamp(20px, 3.5vw, 48px);
+    overflow-x: hidden;
+    background: transparent;
+}
+
+
+/* =========================================
+   2. MENU LATERAL
+========================================= */
+
+.sidebar {
+    width: var(--sidebar-width, 250px);
+    min-width: var(--sidebar-width, 250px);
+    min-height: 100vh;
+
+    padding: 30px 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--color-glass-sidebar);
+    color: var(--color-sidebar-text);
+
+    border-right: 1px solid var(--color-glass-border);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 65px;
+
+    color: var(--color-sidebar-text);
+    text-decoration: none;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 15px;
+
+    background: var(--color-accent);
+    color: #173247;
+
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.brand-name {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.brand-name span {
+    color: var(--color-accent);
+}
+
+.sidebar-label {
+    margin: 0 12px 15px;
+
+    color: var(--color-sidebar-muted);
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.sidebar-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 30px;
+}
+
+.nav-link {
+    min-height: 53px;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 0 14px;
+
+    border-radius: 13px;
+
+    color: var(--color-sidebar-text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+
+    transition:
+        background var(--transition-fast),
+        color var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateX(2px);
+}
+
+.nav-link.active {
+    background: var(--color-accent);
+    color: #173247;
+}
+
+.nav-icon {
+    width: 25px;
+    height: 25px;
+
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+    font-size: 21px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.sidebar-message {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    padding: 19px;
+    margin-bottom: 24px;
+
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 15px;
+
+    background: rgba(255, 255, 255, 0.09);
+
+    font-size: 12px;
+}
+
+.sidebar-message strong {
+    color: var(--color-accent);
+}
+
+.message-decoration {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    color: var(--color-accent);
+}
+
+.sidebar-footer {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--color-sidebar-muted);
+    font-size: 10px;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+    background: #32B768;
+}
+
+
+/* =========================================
+   3. CABEÇALHO
+========================================= */
+
+.topbar {
+    min-height: 100px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    border-bottom: 1px solid var(--color-glass-border);
+}
+
+.page-context {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.context-label,
+.section-eyebrow {
+    color: var(--color-primary);
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.context-title {
+    color: var(--color-text);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.icon-button,
+.profile-button {
+    width: 44px;
+    height: 44px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--color-glass-border);
+    border-radius: 13px;
+
+    background: var(--color-glass-surface-strong);
+    color: var(--color-text);
+
+    font-size: 20px;
+    cursor: pointer;
+    text-decoration: none;
+
+    transition: all var(--transition-fast);
+}
+
+.icon-button:hover,
+.profile-button:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+.profile-button {
+    background: var(--color-accent);
+    color: #173247;
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+
+/* =========================================
+   4. INTRODUÇÃO
+========================================= */
+
+.calendar-intro {
+    padding: 39px 0 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.calendar-intro h1 {
+    margin: 10px 0;
+
+    color: var(--color-text);
+
+    font-size: clamp(29px, 3.5vw, 40px);
+    letter-spacing: -1.5px;
+}
+
+.calendar-intro p {
+    max-width: 620px;
+
+    color: var(--color-text-secondary);
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.calendar-add-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 46px;
+    padding: 0 20px;
+
+    border-radius: 12px;
+
+    background: var(--color-primary);
+    color: #FFFFFF;
+
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.calendar-add-link:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+
+/* =========================================
+   5. CARTÕES DE RESUMO
+========================================= */
+
+.calendar-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+
+    margin-bottom: 25px;
+}
+
+.calendar-summary-card {
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 20px;
+
+    border: 1px solid var(--color-glass-border);
+    border-radius: 17px;
+
+    background: var(--color-glass-surface);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    box-shadow: var(--shadow-card);
+}
+
+.summary-icon {
+    width: 45px;
+    height: 45px;
+
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    border-radius: 13px;
+
+    background: var(--color-surface-secondary);
+    color: var(--color-primary);
+
+    font-size: 20px;
+}
+
+.calendar-summary-card div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.calendar-summary-card span:not(.summary-icon) {
+    color: var(--color-text-secondary);
+    font-size: 12px;
+}
+
+.calendar-summary-card strong {
+    color: var(--color-text);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+
+/* =========================================
+   6. ÁREA PRINCIPAL
+========================================= */
+
+.calendar-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(270px, 0.85fr);
+    gap: 20px;
+
+    align-items: stretch;
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   7. PAINEL DO CALENDÁRIO
+========================================= */
+
+.calendar-panel,
+.selected-day-panel {
+    min-width: 0;
+
+    padding: clamp(18px, 2.2vw, 27px);
+
+    border: 1px solid var(--color-glass-border);
+    border-radius: 20px;
+
+    background: var(--color-glass-surface);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    box-shadow: var(--shadow-card);
+}
+
+.calendar-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.calendar-heading h2 {
+    margin-top: 8px;
+
+    color: var(--color-text);
+
+    font-size: clamp(20px, 2.2vw, 26px);
+    letter-spacing: -0.7px;
+}
+
+.calendar-navigation {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.calendar-nav-button,
+.calendar-today-button {
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--color-glass-border);
+    border-radius: 10px;
+
+    background: var(--color-glass-surface-strong);
+    color: var(--color-text);
+
+    cursor: pointer;
+
+    transition: all var(--transition-fast);
+}
+
+.calendar-nav-button {
+    width: 38px;
+    font-size: 23px;
+    line-height: 1;
+}
+
+.calendar-today-button {
+    padding: 0 13px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.calendar-nav-button:hover,
+.calendar-today-button:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+
+/* =========================================
+   8. DIAS DA SEMANA
+========================================= */
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+
+    margin-bottom: 9px;
+}
+
+.calendar-weekdays span {
+    padding: 9px 2px;
+
+    color: var(--color-text-secondary);
+
+    text-align: center;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+
+/* =========================================
+   9. GRELHA DOS DIAS
+========================================= */
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.calendar-day {
+    position: relative;
+
+    min-width: 0;
+    min-height: 76px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+
+    padding: 10px 9px;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    background: var(--color-glass-surface-strong);
+    color: var(--color-text);
+
+    text-align: left;
+    cursor: pointer;
+
+    transition:
+        background var(--transition-fast),
+        border-color var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+.calendar-day:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+.calendar-day-number {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.calendar-day.outside-month {
+    opacity: 0.38;
+}
+
+.calendar-day.is-today {
+    border-color: var(--color-primary);
+}
+
+.calendar-day.is-today .calendar-day-number {
+    width: 25px;
+    height: 25px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: var(--color-primary);
+    color: #FFFFFF;
+}
+
+.calendar-day.is-selected {
+    border-color: var(--color-accent);
+    background: var(--color-surface-secondary);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+.calendar-day.is-selected .calendar-day-number {
+    color: var(--color-primary);
+}
+
+.calendar-day.is-selected.is-today .calendar-day-number {
+    color: #FFFFFF;
+}
+
+.calendar-day-indicators {
+    width: 100%;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.day-indicator {
+    width: 6px;
+    height: 6px;
+
+    display: inline-block;
+
+    border-radius: 50%;
+    background: var(--color-warning);
+}
+
+.day-indicator.completed {
+    background: var(--color-success);
+}
+
+.day-task-count {
+    color: var(--color-text-secondary);
+    font-size: 9px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   10. LEGENDA
+========================================= */
+
+.calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+
+    margin-top: 22px;
+    padding-top: 17px;
+
+    border-top: 1px solid var(--color-glass-border);
+}
+
+.calendar-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--color-text-secondary);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+
+    display: inline-block;
+
+    border-radius: 50%;
+}
+
+.today-dot {
+    background: var(--color-primary);
+}
+
+.pending-dot {
+    background: var(--color-warning);
+}
+
+.completed-dot {
+    background: var(--color-success);
+}
+
+
+/* =========================================
+   11. PAINEL DO DIA SELECIONADO
+========================================= */
+
+.selected-day-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.selected-day-heading {
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-glass-border);
+}
+
+.selected-day-heading h2 {
+    margin: 10px 0 7px;
+
+    color: var(--color-text);
+
+    font-size: 21px;
+    letter-spacing: -0.5px;
+}
+
+.selected-day-heading p {
+    color: var(--color-text-secondary);
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.selected-day-tasks {
+    flex: 1;
+    padding: 15px 0;
+}
+
+.calendar-empty-state {
+    min-height: 190px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    color: var(--color-text-secondary);
+    text-align: center;
+}
+
+.calendar-empty-state span {
+    color: var(--color-primary);
+    font-size: 32px;
+}
+
+.calendar-empty-state p {
+    max-width: 220px;
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.selected-day-link {
+    display: inline-flex;
+    align-items: center;
+
+    padding-top: 16px;
+
+    border-top: 1px solid var(--color-glass-border);
+
+    color: var(--color-primary);
+
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.selected-day-link:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   12. RODAPÉ
+========================================= */
+
+.main-footer {
+    min-height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    border-top: 1px solid var(--color-glass-border);
+
+    color: var(--color-text-secondary);
+    font-size: 11px;
+}
+
+
+/* =========================================
+   13. FOCO E ACESSIBILIDADE
+========================================= */
+
+.calendar-day:focus-visible,
+.calendar-nav-button:focus-visible,
+.calendar-today-button:focus-visible,
+.icon-button:focus-visible,
+.calendar-add-link:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   14. TEMA ESCURO
+========================================= */
+
+:root[data-theme="dark"] .calendar-panel,
+:root[data-theme="dark"] .selected-day-panel,
+:root[data-theme="dark"] .calendar-summary-card {
+    background: var(--color-glass-surface);
+}
+
+:root[data-theme="dark"] .calendar-day {
+    background: var(--color-glass-surface-strong);
+}
+
+:root[data-theme="dark"] .calendar-day.is-selected {
+    background: var(--color-surface-secondary);
+}
+
+:root[data-theme="dark"] .calendar-day.is-today .calendar-day-number {
+    color: #17191D;
+}
+
+
+/* =========================================
+   15. RESPONSIVIDADE — TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+        padding: 25px 15px;
+    }
+
+    .calendar-layout {
+        grid-template-columns: minmax(0, 1.4fr) minmax(240px, 0.8fr);
+        gap: 14px;
+    }
+
+    .calendar-day {
+        min-height: 66px;
+        padding: 8px 6px;
+    }
+
+    .calendar-summary-card {
+        padding: 15px;
+    }
+
+}
+
+
+/* =========================================
+   16. RESPONSIVIDADE — TABLET PEQUENO
+========================================= */
+
+@media (max-width: 850px) {
+
+    .calendar-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .selected-day-panel {
+        min-height: 300px;
+    }
+
+    .calendar-day {
+        min-height: 72px;
+    }
+
+}
+
+
+/* =========================================
+   17. RESPONSIVIDADE — TELEMÓVEL
+========================================= */
+
+@media (max-width: 650px) {
+
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+
+        padding: 15px;
+
+        border-right: none;
+        border-bottom: 1px solid var(--color-glass-border);
+    }
+
+    .brand {
+        margin-bottom: 18px;
+    }
+
+    .sidebar-label,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .sidebar-navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 0;
+    }
+
+    .nav-link {
+        min-height: 40px;
+        padding: 0 10px;
+        font-size: 11px;
+    }
+
+    .nav-icon {
+        width: 20px;
+        height: 20px;
+        font-size: 17px;
+    }
+
+    .main-content {
+        padding: 0 16px;
+    }
+
+    .topbar {
+        min-height: 75px;
+    }
+
+    .calendar-intro {
+        align-items: flex-start;
+        flex-direction: column;
+        padding-top: 28px;
+    }
+
+    .calendar-add-link {
+        width: 100%;
+    }
+
+    .calendar-summary {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .calendar-summary-card {
+        padding: 14px 17px;
+    }
+
+    .calendar-panel,
+    .selected-day-panel {
+        padding: 15px;
+        border-radius: 16px;
+    }
+
+    .calendar-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .calendar-navigation {
+        align-self: flex-end;
+    }
+
+    .calendar-weekdays {
+        gap: 2px;
+    }
+
+    .calendar-weekdays span {
+        font-size: 10px;
+    }
+
+    .calendar-days {
+        gap: 3px;
+    }
+
+    .calendar-day {
+        min-height: 55px;
+        padding: 6px 4px;
+        gap: 5px;
+        border-radius: 8px;
+    }
+
+    .calendar-day-number {
+        font-size: 11px;
+    }
+
+    .calendar-day.is-today .calendar-day-number {
+        width: 21px;
+        height: 21px;
+    }
+
+    .day-indicator {
+        width: 5px;
+        height: 5px;
+    }
+
+    .day-task-count {
+        font-size: 8px;
+    }
+
+    .calendar-legend {
+        gap: 10px;
+    }
+
+    .calendar-legend span {
+        font-size: 9px;
+    }
+
+    .main-footer {
+        flex-direction: column;
+        justify-content: center;
+        padding: 15px 0;
+        text-align: center;
+    }
+
+}
+
+
+/* Tarefas apresentadas na agenda diária */
+
+.calendar-task-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 13px;
+    margin-bottom: 9px;
+
+    border: 1px solid var(--color-glass-border);
+    border-radius: 12px;
+
+    background: var(--color-glass-surface-strong);
+    color: var(--color-text);
+}
+
+.calendar-task-status {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: var(--color-warning);
+}
+
+.calendar-task-status.completed {
+    background: var(--color-success);
+}
+
+.calendar-task-item strong {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.calendar-task-item .task-finished {
+    text-decoration: line-through;
+    opacity: 0.65;
+}
+
+
+/* =========================================
+   TASKFLOW — DESTAQUE DE TAREFAS ATRASADAS
+========================================= */
+
+/* Indicadores vermelhos no calendário */
+
+.day-indicator.overdue {
+    background: #DC2626;
+    box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.13);
+}
+
+.calendar-day.has-overdue {
+    border-color: rgba(220, 38, 38, 0.42);
+}
+
+.calendar-day.has-overdue:not(.is-selected) {
+    background: rgba(220, 38, 38, 0.07);
+}
+
+/* Cartão da tarefa atrasada */
+
+.calendar-task-item {
+    flex-wrap: wrap;
+    gap: 9px 12px;
+}
+
+.calendar-task-item.task-overdue {
+    border-color: rgba(220, 38, 38, 0.38);
+    background: rgba(220, 38, 38, 0.09);
+}
+
+.calendar-task-status.overdue {
+    background: #DC2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.13);
+}
+
+.calendar-task-item strong {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.task-overdue-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 9px;
+
+    border-radius: 20px;
+
+    background: rgba(220, 38, 38, 0.13);
+    color: #B91C1C;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+.calendar-task-date {
+    flex-basis: 100%;
+    margin-left: 21px;
+
+    color: var(--color-text-secondary);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.task-completed-label {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 9px;
+
+    border-radius: 20px;
+
+    background: rgba(50, 183, 104, 0.13);
+    color: #16834A;
+
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+/* Tema escuro */
+
+:root[data-theme="dark"] .day-indicator.overdue {
+    background: #F87171;
+}
+
+:root[data-theme="dark"] .calendar-day.has-overdue:not(.is-selected) {
+    background: rgba(248, 113, 113, 0.10);
+}
+
+:root[data-theme="dark"] .calendar-task-item.task-overdue {
+    border-color: rgba(248, 113, 113, 0.35);
+    background: rgba(248, 113, 113, 0.10);
+}
+
+:root[data-theme="dark"] .calendar-task-status.overdue {
+    background: #F87171;
+}
+
+:root[data-theme="dark"] .task-overdue-label {
+    background: rgba(248, 113, 113, 0.16);
+    color: #FCA5A5;
+}
+
+:root[data-theme="dark"] .task-completed-label {
+    background: rgba(85, 201, 130, 0.15);
+    color: #86EFAC;
+}
+
+
+/* =========================================
+   TASKFLOW — CELEBRAÇÃO DE TAREFAS
+========================================= */
+
+/* Camada dos confetes */
+
+.task-celebration-confetti {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Partículas */
+
+.task-confetti-piece {
+    position: absolute;
+    top: -20px;
+
+    width: 10px;
+    height: 16px;
+
+    border-radius: 3px;
+
+    animation: taskConfettiFall var(--fall-duration, 3s) linear forwards;
+
+    will-change: transform, opacity;
+}
+
+@keyframes taskConfettiFall {
+    0% {
+        transform: translate3d(0, -20px, 0) rotate(0deg);
+        opacity: 1;
+    }
+
+    85% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate3d(var(--horizontal-drift, 50px), 105vh, 0)
+            rotate(var(--rotation, 720deg));
+        opacity: 0;
+    }
+}
+
+/* Mensagem de sucesso */
+
+.task-celebration-message {
+    position: fixed;
+    z-index: 10000;
+
+    top: 28px;
+    left: 50%;
+
+    width: max-content;
+    max-width: calc(100% - 32px);
+
+    padding: 18px 26px;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 18px;
+
+    background: rgba(255, 255, 255, 0.94);
+    color: #173247;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+
+    font-size: 15px;
+    font-weight: 700;
+    text-align: left;
+
+    opacity: 0;
+    transform: translate(-50%, -25px) scale(0.94);
+
+    animation:
+        taskMessageEnter 0.45s ease forwards,
+        taskMessageExit 0.45s ease 2.8s forwards;
+}
+
+.task-celebration-message .celebration-icon {
+    font-size: 30px;
+    line-height: 1;
+}
+
+.task-celebration-message .celebration-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.task-celebration-message .celebration-title {
+    color: #087F91;
+    font-size: 16px;
+}
+
+.task-celebration-message .celebration-description {
+    color: #647989;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Entrada da mensagem */
+
+@keyframes taskMessageEnter {
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+}
+
+/* Saída da mensagem */
+
+@keyframes taskMessageExit {
+    to {
+        opacity: 0;
+        transform: translate(-50%, -15px) scale(0.96);
+    }
+}
+
+/* Celebração especial de todas as tarefas */
+
+.task-celebration-message.all-tasks-completed {
+    border-color: rgba(50, 183, 104, 0.35);
+}
+
+.task-celebration-message.all-tasks-completed .celebration-title {
+    color: #16834A;
+}
+
+/* Tema escuro */
+
+:root[data-theme="dark"] .task-celebration-message {
+    background: rgba(36, 39, 45, 0.96);
+    border-color: rgba(245, 240, 230, 0.15);
+    color: #F5F0E6;
+}
+
+:root[data-theme="dark"] .task-celebration-message .celebration-description {
+    color: #BDB8AF;
+}
+
+/* Acessibilidade: reduzir movimento */
+
+@media (prefers-reduced-motion: reduce) {
+    .task-confetti-piece {
+        animation: none;
+        display: none;
+    }
+
+    .task-celebration-message {
+        animation: none;
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+/* Ecrãs pequenos */
+
+@media (max-width: 600px) {
+    .task-celebration-message {
+        top: 16px;
+        padding: 14px 18px;
+        gap: 10px;
+    }
+
+    .task-celebration-message .celebration-icon {
+        font-size: 25px;
+    }
+}
+
+
+
+/* =========================================
+   18. MOVIMENTO REDUZIDO
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Entrada de demonstração na plataforma TaskFlow.">
+    <meta name="theme-color" content="#17191d">
+    <title>Entrar | TaskFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/auth.css">
+    <script src="JS/auth-guard.js"></script>
+    <script src="JS/login.js" defer></script>
+</head>
+<body class="login-page">
+    <main class="login-shell">
+        <section class="login-card" aria-labelledby="login-title">
+            <a class="login-brand" href="login.html" aria-label="TaskFlow">
+                <span class="login-brand-icon">T</span>
+                <span>Task<span>Flow</span></span>
+            </a>
+            <p class="login-eyebrow">O TEU ESPAÇO DE PRODUTIVIDADE</p>
+            <h1 id="login-title">Bem-vindo à TaskFlow</h1>
+            <p class="login-description">Preenche os teus dados para entrares e começares a organizar o teu dia.</p>
+            <form id="demo-login-form" novalidate>
+                <label for="user-name">Nome</label>
+                <input id="user-name" name="name" type="text" placeholder="Como te chamas?" autocomplete="name" required>
+                <label for="user-email">E-mail</label>
+                <input id="user-email" name="email" type="email" placeholder="nome@exemplo.com" autocomplete="email" required>
+                <label for="user-password">Palavra-passe</label>
+                <input id="user-password" name="password" type="password" placeholder="Introduz uma palavra-passe fictícia" autocomplete="off" required>
+                <p class="login-note">Esta é uma entrada de demonstração. Usa dados fictícios: não são criadas contas nem guardadas credenciais.</p>
+                <p class="login-error" id="login-error" role="alert" aria-live="polite"></p>
+                <button type="submit" class="login-submit">Entrar na TaskFlow <span aria-hidden="true">→</span></button>
+            </form>
+            <p class="login-footer">Organiza. Planeia. Conclui.</p>
+        </section>
+    </main>
+</body>
+</html>

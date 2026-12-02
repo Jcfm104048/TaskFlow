@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personaliza a tua experiência TaskFlow.">
+
+    <title>Personalização | TaskFlow</title>
+
+    <link rel="stylesheet" href="../../CSS/global.css">
+    <link rel="stylesheet" href="CSS/personalizacao.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+
+            <a href="../../index.html" class="brand">
+                <span class="brand-icon">T</span>
+                <span class="brand-name">Task<span>Flow</span></span>
+            </a>
+
+            <div class="sidebar-label">ESPAÇO DE TRABALHO</div>
+
+           <nav class="sidebar-navigation">
+
+    <a href="../../index.html" class="nav-link">
+        <span class="nav-icon">
+            <img src="../../IMAGENS/Icones/dashboard.svg" alt="">
+        </span>
+        Dashboard
+    </a>
+
+    <a href="../Tarefas/tarefas.html" class="nav-link">
+        <span class="nav-icon">
+            <img src="../../IMAGENS/Icones/tarefas.svg" alt="">
+        </span>
+        Minhas tarefas
+    </a>
+
+    <a href="../Calendário/calendario.html" class="nav-link">
+        <span class="nav-icon">
+            <img src="../../IMAGENS/Icones/calendario.svg" alt="">
+        </span>
+        Calendário
+    </a>
+
+</nav>
+
+               <a href="../Estatísticas/estatisticas.html" class="nav-link">
+    <span class="nav-icon">▥</span>
+    <span>Estatísticas</span>
+</a>
+
+            </nav>
+
+            <div class="sidebar-label">PREFERÊNCIAS</div>
+
+            <nav class="sidebar-navigation">
+
+    <a href="personalizacao.html"
+       class="nav-link active"
+       aria-current="page">
+
+        <span class="nav-icon">
+            <img src="../../IMAGENS/Icones/personalizacao.svg" alt="">
+        </span>
+
+        Personalizar
+    </a>
+
+</nav>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-message">
+                    <span>Pequenos passos.</span>
+                    <strong>Grandes conquistas.</strong>
+                    <span class="message-decoration">✦</span>
+                </div>
+
+                <div class="sidebar-footer">
+                    <span class="status-indicator"></span>
+                    O teu espaço de produtividade
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div class="page-context">
+                    <span class="context-label">PREFERÊNCIAS</span>
+                    <span class="context-title">Personalização</span>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button
+                        class="icon-button"
+                        id="theme-toggle"
+                        type="button"
+                        aria-label="Alternar tema"
+                        title="Alternar tema">
+                        ☾
+                    </button>
+
+                    <a href="../../index.html"
+                        class="profile-button"
+                        aria-label="Voltar ao Dashboard">
+                        JC
+                    </a>
+
+                </div>
+
+            </header>
+
+
+            <!-- INTRODUÇÃO -->
+            <section class="page-intro">
+
+                <span class="section-eyebrow">A TUA EXPERIÊNCIA</span>
+
+                <h1>Personaliza o teu espaço</h1>
+
+                <p>
+                    Escolhe o ambiente, o tema e o assistente
+                    que melhor representam a tua forma de organizar
+                    o dia. A TaskFlow adapta-se a ti.
+                </p>
+
+            </section>
+
+
+            <!-- TEMA -->
+            <section class="customization-section">
+
+                <div class="customization-heading">
+
+                    <span class="section-icon">◐</span>
+
+                    <div>
+                        <h2>Tema da aplicação</h2>
+                        <p>Escolhe o ambiente visual da tua aplicação.</p>
+                    </div>
+
+                </div>
+
+                <div class="theme-options">
+
+                    <button type="button"
+                        class="theme-option"
+                        data-theme-option="light"
+                        aria-pressed="false">
+
+                        <span class="theme-preview light-preview">☀</span>
+                        <strong>Tema claro</strong>
+                        <span>Azul, verde e tons luminosos</span>
+
+                    </button>
+
+                    <button type="button"
+                        class="theme-option"
+                        data-theme-option="dark"
+                        aria-pressed="false">
+
+                        <span class="theme-preview dark-preview">☾</span>
+                        <strong>Tema escuro</strong>
+                        <span>Grafite, creme e dourado</span>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+<!-- JANELA MODAL DE PRÉ-VISUALIZAÇÃO -->
+<div class="preview-modal" id="preview-modal"
+    aria-hidden="true">
+
+    <div class="preview-modal-content">
+
+        <!-- CABEÇALHO DA JANELA -->
+        <div class="preview-modal-header">
+
+            <div>
+                <span class="section-eyebrow">EXPERIÊNCIA TASKFLOW</span>
+                <h2>Pré-visualização do teu espaço</h2>
+                <p id="modal-background-name">Natureza</p>
+            </div>
+
+            <button
+                type="button"
+                class="preview-close"
+                id="close-preview"
+                aria-label="Fechar pré-visualização">
+                ×
+            </button>
+
+        </div>
+
+        <!-- APLICAÇÃO DE EXEMPLO -->
+        <div class="preview-window" id="preview-window">
+
+            <img
+                src="../../IMAGENS/Fundo/fundo-natureza.png"
+                alt="Fundo seleccionado"
+                class="preview-background"
+                id="preview-background">
+
+            <div class="preview-overlay">
+
+                <div class="preview-sidebar">
+
+                    <div class="preview-brand">
+                        <span class="preview-brand-icon">T</span>
+                        Task<span>Flow</span>
+                    </div>
+
+                    <div class="preview-menu-item active">
+                        <span>▦</span> Dashboard
+                    </div>
+
+                    <div class="preview-menu-item">
+                        <span>☷</span> Minhas tarefas
+                    </div>
+
+                    <div class="preview-menu-item">
+                        <span>▣</span> Calendário
+                    </div>
+
+                    <div class="preview-menu-item">
+                        <span>▥</span> Estatísticas
+                    </div>
+
+                </div>
+
+                <div class="preview-content">
+
+                    <div class="preview-topbar">
+                        <span>O teu espaço de trabalho</span>
+                        <span class="preview-profile">JC</span>
+                    </div>
+
+                    <div class="preview-welcome">
+                        <span>PAINEL DE CONTROLO</span>
+                        <h3>Bem-vindo ao TaskFlow!</h3>
+                        <p>Organiza. Planeia. Conclui.</p>
+                    </div>
+
+                    <div class="preview-cards">
+
+                        <div class="preview-card">
+                            <span>Total de tarefas</span>
+                            <strong>12</strong>
+                        </div>
+
+                        <div class="preview-card">
+                            <span>Concluídas</span>
+                            <strong>8</strong>
+                        </div>
+
+                        <div class="preview-card">
+                            <span>Pendentes</span>
+                            <strong>4</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="preview-bottom-card">
+                        <span>O teu progresso</span>
+
+                        <div class="preview-progress">
+                            <span></span>
+                        </div>
+
+                        <small>67% concluído</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- BOTÕES -->
+        <div class="preview-modal-footer">
+
+            <span class="preview-status">
+                Podes experimentar antes de aplicar.
+            </span>
+
+            <div class="preview-actions">
+
+                <button
+                    type="button"
+                    class="preview-cancel"
+                    id="cancel-preview">
+                    Cancelar
+                </button>
+
+                <button
+                    type="button"
+                    class="apply-background-button"
+                    id="apply-background">
+                    Aplicar fundo
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+            <!-- FUNDOS -->
+            <section class="customization-section">
+
+                <div class="customization-heading">
+
+                    <span class="section-icon">▧</span>
+
+                    <div>
+                        <h2>Imagem de fundo</h2>
+                        <p>Escolhe o ambiente que queres ver na tua aplicação.</p>
+                    </div>
+
+                </div>
+
+                <div class="background-options">
+
+                    <button type="button" class="background-option"
+                        data-background="natureza" aria-pressed="false">
+                        <img src="../../IMAGENS/Fundo/fundo-natureza.png"
+                            alt="Paisagem natural" class="background-image">
+                        <strong>Natureza</strong>
+                    </button>
+
+                    <button type="button" class="background-option"
+                        data-background="casa" aria-pressed="false">
+                        <img src="../../IMAGENS/Fundo/fundo-casa.png"
+                            alt="Interior de uma casa" class="background-image">
+                        <strong>Casa</strong>
+                    </button>
+
+                    <button type="button" class="background-option"
+                        data-background="escritorio" aria-pressed="false">
+                        <img src="../../IMAGENS/Fundo/fundo-escritorio.png"
+                            alt="Escritório moderno" class="background-image">
+                        <strong>Escritório</strong>
+                    </button>
+
+                    <button type="button" class="background-option"
+                        data-background="comercio" aria-pressed="false">
+                        <img src="../../IMAGENS/Fundo/fundo-comercio.png"
+                            alt="Espaço comercial" class="background-image">
+                        <strong>Comércio</strong>
+                    </button>
+
+                    <button type="button" class="background-option"
+                        data-background="cidade" aria-pressed="false">
+                        <img src="../../IMAGENS/Fundo/fundo-cidade.png"
+                            alt="Paisagem urbana" class="background-image">
+                        <strong>Cidade</strong>
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- ASSISTENTES -->
+            <section class="customization-section">
+
+                <div class="customization-heading">
+
+                    <span class="section-icon">✧</span>
+
+                    <div>
+                        <h2>O teu assistente</h2>
+                        <p>Escolhe o companheiro que te vai acompanhar na TaskFlow.</p>
+                    </div>
+
+                </div>
+
+                <div class="assistant-options">
+
+                    <button type="button" class="assistant-option"
+                        data-assistant="homem" aria-pressed="false">
+                        <img src="../../IMAGENS/Personagens/assistente-masculino.png"
+                            alt="Assistente masculino TaskFlow" class="assistant-image">
+                        <strong>Assistente masculino</strong>
+                    </button>
+
+                    <button type="button" class="assistant-option"
+                        data-assistant="mulher" aria-pressed="false">
+                        <img src="../../IMAGENS/Personagens/assistente-feminino.png"
+                            alt="Assistente feminino TaskFlow" class="assistant-image">
+                        <strong>Assistente feminino</strong>
+                    </button>
+
+                    <button type="button" class="assistant-option"
+                        data-assistant="robo" aria-pressed="false">
+                        <img src="../../IMAGENS/Personagens/assistente-robo.png"
+                            alt="Robô TaskFlow" class="assistant-image">
+                        <strong>Robô</strong>
+                    </button>
+
+                    <button type="button" class="assistant-option"
+                        data-assistant="cao" aria-pressed="false">
+                        <img src="../../IMAGENS/Personagens/assistente-cao.png"
+                            alt="Cão TaskFlow" class="assistant-image">
+                        <strong>Cão</strong>
+                    </button>
+
+                    <button type="button" class="assistant-option"
+                        data-assistant="panda" aria-pressed="false">
+                        <img src="../../IMAGENS/Personagens/assistente-panda.png"
+                            alt="Panda TaskFlow" class="assistant-image">
+                        <strong>Panda</strong>
+                    </button>
+
+                    <button type="button" class="assistant-option"
+                        data-assistant="gato" aria-pressed="false">
+                        <img src="../../IMAGENS/Personagens/assistente-gato.png"
+                            alt="Gato TaskFlow" class="assistant-image">
+                        <strong>Gato</strong>
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <footer class="main-footer">
+                <span>© 2026 TaskFlow</span>
+                <span>Organiza. Planeia. Conclui.</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- FUNCIONALIDADES GLOBAIS -->
+<script src="../../JS/global.js" defer></script>
+
+<!-- PERSONALIZAÇÃO -->
+<script src="JS/personalizacao.js" defer></script>
+
+<!-- ASSISTENTE GLOBAL TASKFLOW -->
+<script src="../../JS/assistant-widget.js" defer></script>
+<script src="../../JS/assistant.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,430 @@
+
+/* =========================================
+   TASKFLOW — ASSISTENTE GLOBAL
+   Estilo partilhado por todas as páginas
+========================================= */
+
+/* BOTÃO FLUTUANTE */
+
+.assistant-floating-button {
+    position: fixed;
+    right: 34px;
+    bottom: 34px;
+    z-index: 1100;
+
+    width: 72px;
+    height: 72px;
+
+    display: grid;
+    place-items: center;
+
+    padding: 5px;
+
+    border: 2px solid var(--color-glass-border);
+    border-radius: 50%;
+
+    background: var(--color-glass-surface-strong);
+
+    box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.18),
+        0 0 0 5px rgba(255, 255, 255, 0.12);
+
+    cursor: pointer;
+
+    animation: assistantGlobalFloat 4s ease-in-out infinite;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.assistant-floating-button img {
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+
+    object-fit: contain;
+}
+
+.assistant-floating-button::after {
+    content: "";
+
+    position: absolute;
+    right: 3px;
+    bottom: 4px;
+
+    width: 13px;
+    height: 13px;
+
+    border: 2px solid var(--color-surface);
+    border-radius: 50%;
+
+    background: #27B879;
+}
+
+.assistant-floating-button:hover {
+    transform: translateY(-5px) scale(1.06);
+
+    box-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.23),
+        0 0 0 7px rgba(255, 255, 255, 0.15);
+
+    animation: none;
+}
+
+.assistant-floating-button:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+@keyframes assistantGlobalFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* PAINEL */
+
+.assistant-floating-panel {
+    position: fixed;
+    right: 34px;
+    bottom: 124px;
+    z-index: 1099;
+
+    width: min(420px, calc(100vw - 40px));
+    max-height: min(620px, calc(100vh - 155px));
+
+    overflow-y: auto;
+
+    padding: 0;
+
+    border: 1px solid var(--color-glass-border);
+    border-radius: 24px;
+
+    background: var(--color-glass-surface-strong);
+    color: var(--color-text);
+
+    box-shadow:
+        0 24px 65px rgba(0, 0, 0, 0.24),
+        0 5px 18px rgba(0, 0, 0, 0.10);
+
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+
+    transform-origin: bottom right;
+}
+
+.assistant-floating-panel[hidden] {
+    display: none !important;
+}
+
+.assistant-floating-panel:not([hidden]) {
+    animation: assistantGlobalPanelEnter 0.3s ease both;
+}
+
+@keyframes assistantGlobalPanelEnter {
+    from {
+        opacity: 0;
+        transform: translate(10px, 14px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+}
+
+/* CABEÇALHO */
+
+.assistant-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 20px 21px 17px;
+
+    border-bottom: 1px solid var(--color-border);
+    border-radius: 24px 24px 0 0;
+
+    background: var(--color-surface-secondary);
+}
+
+.assistant-panel-header h2 {
+    margin: 0;
+
+    color: var(--color-text);
+
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.assistant-panel-close {
+    width: 37px;
+    height: 37px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+
+    background: var(--color-surface);
+    color: var(--color-text);
+
+    font-size: 23px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+.assistant-panel-close:hover {
+    transform: rotate(90deg);
+    background: var(--color-surface-secondary);
+}
+
+/* CONTEÚDO */
+
+.assistant-panel-content {
+    display: grid;
+    gap: 17px;
+
+    padding: 21px;
+}
+
+/* APRESENTAÇÃO */
+
+.assistant-panel-introduction {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.assistant-panel-introduction img {
+    width: 88px;
+    height: 88px;
+
+    flex-shrink: 0;
+
+    padding: 5px;
+
+    border: 1px solid var(--color-glass-border);
+    border-radius: 20px;
+
+    background: var(--color-surface-secondary);
+
+    object-fit: contain;
+}
+
+.assistant-panel-introduction strong {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--color-primary);
+
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.assistant-panel-introduction p {
+    color: var(--color-text-secondary);
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ESTATÍSTICAS */
+
+.assistant-panel-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.assistant-panel-statistics article {
+    min-height: 78px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+
+    padding: 12px 6px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 15px;
+
+    background: var(--color-surface-secondary);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.assistant-panel-statistics article:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-sm);
+}
+
+.assistant-panel-statistics article span {
+    color: var(--color-text-secondary);
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.assistant-panel-statistics article strong {
+    color: var(--color-text);
+
+    font-size: 25px;
+    font-weight: 800;
+}
+
+#panel-overdue-count {
+    color: var(--color-danger);
+}
+
+/* PRIORIDADE */
+
+.assistant-panel-priority {
+    padding: 17px;
+
+    border: 1px solid var(--color-glass-border);
+    border-left: 4px solid var(--color-accent);
+    border-radius: 15px;
+
+    background: var(--color-surface-secondary);
+}
+
+.assistant-panel-priority .section-eyebrow {
+    color: var(--color-text-secondary);
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.assistant-panel-priority h3 {
+    margin: 8px 0;
+
+    color: var(--color-text);
+
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.assistant-panel-priority p {
+    color: var(--color-text-secondary);
+
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+/* LINK PARA AS TAREFAS */
+
+.assistant-panel-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 14px 16px;
+
+    border-radius: 13px;
+
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+
+    font-size: 12px;
+    font-weight: 800;
+
+    text-decoration: none;
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.assistant-panel-link:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 760px) {
+    .assistant-floating-button {
+        right: 22px;
+        bottom: 22px;
+
+        width: 64px;
+        height: 64px;
+    }
+
+    .assistant-floating-panel {
+        right: 20px;
+        bottom: 100px;
+
+        width: min(420px, calc(100vw - 40px));
+    }
+}
+
+@media (max-width: 420px) {
+    .assistant-floating-button {
+        right: 16px;
+        bottom: 16px;
+
+        width: 58px;
+        height: 58px;
+    }
+
+    .assistant-floating-panel {
+        right: 12px;
+        bottom: 88px;
+
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 115px);
+    }
+
+    .assistant-panel-content {
+        padding: 16px;
+    }
+
+    .assistant-panel-introduction img {
+        width: 72px;
+        height: 72px;
+    }
+
+    .assistant-panel-statistics {
+        gap: 6px;
+    }
+
+    .assistant-panel-statistics article span {
+        font-size: 9px;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    .assistant-floating-button,
+    .assistant-floating-panel,
+    .assistant-panel-statistics article,
+    .assistant-panel-close,
+    .assistant-panel-link {
+        animation: none !important;
+        transition: none !important;
+    }
+}

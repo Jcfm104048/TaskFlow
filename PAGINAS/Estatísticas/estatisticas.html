@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="TaskFlow — acompanha a tua produtividade, consulta as tuas tarefas e analisa o teu progresso.">
+
+    <meta name="theme-color" content="#087F91">
+
+    <title>Estatísticas | TaskFlow</title>
+
+    <!-- ESTILOS GLOBAIS -->
+    <link rel="stylesheet" href="../../CSS/global.css">
+
+    <!-- ESTRUTURA VISUAL PARTILHADA -->
+    <link rel="stylesheet" href="../Calendário/CSS/calendario.css">
+
+    <!-- ESTILOS DAS ESTATÍSTICAS -->
+    <link rel="stylesheet" href="CSS/estatisticas.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+
+            <a href="../../index.html" class="brand">
+                <span class="brand-icon">T</span>
+                <span class="brand-name">Task<span>Flow</span></span>
+            </a>
+
+            <div class="sidebar-label">ESPAÇO DE TRABALHO</div>
+
+            <nav class="sidebar-navigation">
+
+                <a href="../../index.html" class="nav-link">
+                    <span class="nav-icon">⌂</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="../Tarefas/tarefas.html" class="nav-link">
+                    <span class="nav-icon">☷</span>
+                    <span>Minhas tarefas</span>
+                </a>
+
+                <a href="../Calendário/calendario.html" class="nav-link">
+                    <span class="nav-icon">▦</span>
+                    <span>Calendário</span>
+                </a>
+
+                <a href="estatisticas.html"
+                    class="nav-link active"
+                    aria-current="page">
+                    <span class="nav-icon">▥</span>
+                    <span>Estatísticas</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-label">PREFERÊNCIAS</div>
+
+            <nav class="sidebar-navigation">
+
+                <a href="../Personalização/personalizacao.html"
+                    class="nav-link">
+                    <span class="nav-icon">✧</span>
+                    <span>Personalizar</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-message">
+                    <span>Pequenos passos.</span>
+                    <strong>Grandes conquistas.</strong>
+                    <span class="message-decoration">✦</span>
+                </div>
+
+                <div class="sidebar-footer">
+                    <span class="status-indicator"></span>
+                    <span>O teu espaço de produtividade</span>
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div class="page-context">
+                    <span class="context-label">DESEMPENHO</span>
+                    <span class="context-title">Estatísticas</span>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button
+                        class="icon-button"
+                        id="theme-toggle"
+                        type="button"
+                        aria-label="Alternar tema"
+                        title="Alternar tema">
+                        ☾
+                    </button>
+
+                    <a
+                        href="../Personalização/personalizacao.html"
+                        class="profile-button"
+                        aria-label="Personalizar perfil">
+                        <span>JC</span>
+                    </a>
+
+                </div>
+
+            </header>
+
+            <!-- INTRODUÇÃO -->
+            <section class="stats-intro">
+
+                <div>
+                    <span class="section-eyebrow">
+                        O TEU PROGRESSO EM NÚMEROS
+                    </span>
+
+                    <h1>Estatísticas</h1>
+
+                    <p>
+                        Acompanha o teu desempenho, observa o teu progresso
+                        e mantém o foco nos teus objetivos.
+                    </p>
+                </div>
+
+                <span class="stats-updated" id="stats-updated">
+                    A atualizar...
+                </span>
+
+            </section>
+
+            <!-- INDICADORES PRINCIPAIS -->
+            <section class="stats-overview"
+                aria-label="Resumo das tarefas">
+
+                <div class="stats-card">
+                    <span class="stats-card-icon">▤</span>
+                    <span class="stats-card-label">Total de tarefas</span>
+                    <strong id="stats-total">0</strong>
+                    <span class="stats-card-note">Todas as tarefas guardadas</span>
+                </div>
+
+                <div class="stats-card">
+                    <span class="stats-card-icon completed-icon">✓</span>
+                    <span class="stats-card-label">Concluídas</span>
+                    <strong id="stats-completed">0</strong>
+                    <span class="stats-card-note">Tarefas finalizadas</span>
+                </div>
+
+                <div class="stats-card">
+                    <span class="stats-card-icon pending-icon">◷</span>
+                    <span class="stats-card-label">Pendentes</span>
+                    <strong id="stats-pending">0</strong>
+                    <span class="stats-card-note">Ainda por concluir</span>
+                </div>
+
+                <div class="stats-card">
+                    <span class="stats-card-icon overdue-icon">!</span>
+                    <span class="stats-card-label">Atrasadas</span>
+                    <strong id="stats-overdue">0</strong>
+                    <span class="stats-card-note">Prazo ultrapassado</span>
+                </div>
+
+            </section>
+
+            <!-- PROGRESSO E DISTRIBUIÇÃO -->
+            <section class="stats-main-grid">
+
+                <div class="stats-panel progress-panel">
+
+                    <div class="stats-panel-heading">
+                        <div>
+                            <span class="section-eyebrow">VISÃO GERAL</span>
+                            <h2>Progresso geral</h2>
+                        </div>
+                    </div>
+
+                    <div class="progress-content">
+
+                        <div
+                            class="progress-ring"
+                            id="stats-progress-ring"
+                            role="img"
+                            aria-label="0% das tarefas concluídas">
+
+                            <div class="progress-ring-inner">
+                                <strong id="stats-percentage">0%</strong>
+                                <span>Concluído</span>
+                            </div>
+
+                        </div>
+
+                        <div class="progress-details">
+
+                            <div>
+                                <span class="legend-dot completed-dot"></span>
+                                <span>Concluídas</span>
+                                <strong class="progress-value"><span id="legend-completed">0</span><small id="legend-completed-percent">0%</small></strong>
+                            </div>
+
+                            <div>
+                                <span class="legend-dot pending-dot"></span>
+                                <span>Pendentes</span>
+                                <strong class="progress-value"><span id="legend-pending">0</span><small id="legend-pending-percent">0%</small></strong>
+                            </div>
+
+                            <div>
+                                <span class="legend-dot overdue-dot"></span>
+                                <span>Atrasadas</span>
+                                <strong class="progress-value"><span id="legend-overdue">0</span><small id="legend-overdue-percent">0%</small></strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="stats-panel">
+
+                    <div class="stats-panel-heading">
+                        <div>
+                            <span class="section-eyebrow">PLANEAMENTO</span>
+                            <h2>Próximos 7 dias</h2>
+                        </div>
+                    </div>
+
+                    <p class="stats-description">
+                        Tarefas com data prevista para os próximos dias.
+                    </p>
+
+                    <div
+                        class="weekly-chart"
+                        id="weekly-chart"
+                        role="img"
+                        aria-label="Tarefas agendadas nos próximos sete dias">
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- DISTRIBUIÇÃO MENSAL -->
+            <section class="stats-panel monthly-panel">
+
+                <div class="stats-panel-heading">
+                    <div>
+                        <span class="section-eyebrow">ORGANIZAÇÃO</span>
+                        <h2>Distribuição mensal</h2>
+                    </div>
+
+                    <span class="chart-period" id="monthly-period"></span>
+                </div>
+
+                <p class="stats-description">
+                    Quantidade de tarefas com data prevista em cada mês.
+                </p>
+
+                <div
+                    class="monthly-chart"
+                    id="monthly-chart"
+                    role="img"
+                    aria-label="Distribuição mensal das tarefas">
+                </div>
+
+            </section>
+
+            <!-- ESTADO DAS TAREFAS -->
+            <section class="stats-panel stats-status-panel">
+
+                <div class="stats-panel-heading">
+                    <div>
+                        <span class="section-eyebrow">DETALHES</span>
+                        <h2>Estado das tarefas</h2>
+                    </div>
+                </div>
+
+                <div id="stats-empty" class="stats-empty" hidden>
+                    <span>📊</span>
+
+                    <h3>Ainda não existem dados suficientes</h3>
+
+                    <p>
+                        Adiciona algumas tarefas para começares
+                        a acompanhar a tua produtividade.
+                    </p>
+
+                    <a href="../Tarefas/tarefas.html">
+                        Criar primeira tarefa
+                    </a>
+                </div>
+
+                <div id="stats-status-content" class="stats-status-content">
+
+                    <div class="status-row">
+                        <div>
+                            <span class="legend-dot completed-dot"></span>
+                            <span>Tarefas concluídas</span>
+                        </div>
+                        <strong class="status-values"><span id="status-completed">0</span><small id="status-completed-percent">0%</small></strong>
+                    </div>
+
+                    <div class="status-track">
+                        <span id="bar-completed"></span>
+                    </div>
+
+                    <div class="status-row">
+                        <div>
+                            <span class="legend-dot pending-dot"></span>
+                            <span>Tarefas pendentes</span>
+                        </div>
+                        <strong class="status-values"><span id="status-pending">0</span><small id="status-pending-percent">0%</small></strong>
+                    </div>
+
+                    <div class="status-track">
+                        <span id="bar-pending"></span>
+                    </div>
+
+                    <div class="status-row">
+                        <div>
+                            <span class="legend-dot overdue-dot"></span>
+                            <span>Tarefas atrasadas</span>
+                        </div>
+                        <strong class="status-values"><span id="status-overdue">0</span><small id="status-overdue-percent">0%</small></strong>
+                    </div>
+
+                    <div class="status-track">
+                        <span id="bar-overdue"></span>
+                    </div>
+
+                </div>
+
+                <p class="stats-status-note">
+                    Nota: as tarefas atrasadas também estão incluídas nas tarefas por concluir.
+                </p>
+
+            </section>
+
+            <footer class="stats-footer">
+                <span>TaskFlow</span>
+                <span>Organiza. Planeia. Conclui.</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="../../JS/global.js" defer></script>
+    <script src="JS/estatisticas.js" defer></script>
+    <script src="../../JS/assistant-widget.js" defer></script>
+    <script src="../../JS/assistant.js" defer></script>
+
+</body>
+</html>

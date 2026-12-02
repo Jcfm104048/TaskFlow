@@ -1,0 +1,386 @@
+
+/* =========================================
+   TASKFLOW — GLOBAL CSS
+   Sistema de Design Premium
+========================================= */
+
+
+/* =========================================
+   1. VARIÁVEIS GLOBAIS — MODO DIA
+========================================= */
+
+:root {
+
+    /* CORES PRINCIPAIS */
+
+    --color-primary: #087F91;
+    --color-secondary: #12B8C5;
+    --color-accent: #FFC928;
+    --color-success: #32B768;
+    --color-danger: #EF4444;
+    --color-warning: #FFC928;
+
+    /* FUNDOS */
+
+    --color-background: #EAF5FA;
+    --color-surface: #FFFFFF;
+    --color-surface-secondary: #DCEEF5;
+    --color-card: #FFFFFF;
+    --color-card-hover: #F4FAFC;
+
+    /* MENU LATERAL */
+
+    --color-sidebar: #075B69;
+    --color-sidebar-dark: #073B49;
+    --color-sidebar-text: #FFFFFF;
+    --color-sidebar-muted: #A9D2D8;
+
+    /* BANNER PRINCIPAL */
+
+    --color-welcome-start: #073B49;
+    --color-welcome-middle: #087F91;
+    --color-welcome-end: #12B8C5;
+
+    /* TEXTOS */
+
+    --color-text: #173247;
+    --color-text-secondary: #647989;
+    --color-on-primary: #FFFFFF;
+
+    /* ESTADOS DAS TAREFAS */
+
+    --color-task-completed: #E1F5E8;
+    --color-task-pending: #FFFFFF;
+
+    /* BORDAS */
+
+    --color-border: #D3E3EB;
+
+    /* SUPERFÍCIES TRANSLÚCIDAS */
+
+    --color-glass-surface: rgba(235, 245, 240, 0.76);
+    --color-glass-surface-strong: rgba(235, 245, 240, 0.88);
+    --color-glass-sidebar: rgba(7, 91, 105, 0.82);
+    --color-glass-border: rgba(255, 255, 255, 0.35);
+
+    /* SOMBRAS */
+
+    --shadow-sm: 0 2px 8px rgba(20, 50, 70, 0.08);
+    --shadow-md: 0 6px 18px rgba(20, 50, 70, 0.12);
+    --shadow-lg: 0 12px 30px rgba(20, 50, 70, 0.16);
+
+    --shadow-card: 0 5px 18px rgba(20, 50, 70, 0.09);
+    --shadow-hover: 0 10px 25px rgba(20, 50, 70, 0.14);
+
+    /* TIPOGRAFIA */
+
+    --font-main: Arial, Helvetica, sans-serif;
+    --font-heading: Arial, Helvetica, sans-serif;
+
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 1.75rem;
+    --font-size-title: clamp(2rem, 4vw, 3rem);
+
+    /* ESPAÇAMENTOS */
+
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+
+    /* CANTOS ARREDONDADOS */
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+    --radius-xl: 28px;
+    --radius-full: 999px;
+
+    /* ESTRUTURA */
+
+    --sidebar-width: 250px;
+    --content-max-width: 1600px;
+
+    /* TRANSIÇÕES */
+
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+}
+
+
+/* =========================================
+   2. VARIÁVEIS — MODO NOITE
+========================================= */
+
+[data-theme="dark"] {
+
+    /* Mantém os controlos nativos, incluindo o calendário, no tema escuro. */
+    color-scheme: dark;
+
+    /* CORES PRINCIPAIS */
+
+    --color-primary: #D9A441;
+    --color-secondary: #B89553;
+    --color-accent: #F5C66A;
+    --color-success: #55C982;
+    --color-danger: #FF5555;
+    --color-warning: #F5C66A;
+
+    /* FUNDOS */
+
+    --color-background: #17191D;
+    --color-surface: #24272D;
+    --color-surface-secondary: #30343B;
+    --color-card: #24272D;
+    --color-card-hover: #30343B;
+
+    /* MENU LATERAL */
+
+    --color-sidebar: #15191F;
+    --color-sidebar-dark: #0C1015;
+    --color-sidebar-text: #F5F0E6;
+    --color-sidebar-muted: #BDB8AF;
+
+    /* BANNER PRINCIPAL */
+
+    --color-welcome-start: #17191D;
+    --color-welcome-middle: #30343B;
+    --color-welcome-end: #B89553;
+
+    /* TEXTOS */
+
+    --color-text: #F5F0E6;
+    --color-text-secondary: #BDB8AF;
+    --color-on-primary: #17191D;
+
+    /* ESTADOS DAS TAREFAS */
+
+    --color-task-completed: #253B30;
+    --color-task-pending: #24272D;
+
+    /* BORDAS */
+
+    --color-border: #41454D;
+
+    /* SUPERFÍCIES TRANSLÚCIDAS */
+
+    --color-glass-surface: rgba(36, 39, 45, 0.80);
+    --color-glass-surface-strong: rgba(36, 39, 45, 0.91);
+    --color-glass-sidebar: rgba(21, 25, 31, 0.84);
+    --color-glass-border: rgba(245, 240, 230, 0.12);
+
+    /* SOMBRAS */
+
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.20);
+    --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.30);
+    --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.40);
+
+    --shadow-card: 0 5px 18px rgba(0, 0, 0, 0.25);
+    --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+
+/* =========================================
+   3. IMAGENS DE FUNDO
+========================================= */
+
+/*
+   As imagens são definidas aqui porque este
+   ficheiro está dentro da pasta CSS.
+
+   Assim, o caminho funciona nas diferentes
+   páginas da aplicação.
+*/
+
+:root {
+    --app-background-image: url("../IMAGENS/Fundo/fundo-natureza.png");
+}
+
+:root[data-background="natureza"] {
+    --app-background-image: url("../IMAGENS/Fundo/fundo-natureza.png");
+}
+
+:root[data-background="casa"] {
+    --app-background-image: url("../IMAGENS/Fundo/fundo-casa.png");
+}
+
+:root[data-background="escritorio"] {
+    --app-background-image: url("../IMAGENS/Fundo/fundo-escritorio.png");
+}
+
+:root[data-background="comercio"] {
+    --app-background-image: url("../IMAGENS/Fundo/fundo-comercio.png");
+}
+
+:root[data-background="cidade"] {
+    --app-background-image: url("../IMAGENS/Fundo/fundo-cidade.png");
+}
+
+
+/* =========================================
+   4. RESET GLOBAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   5. CONFIGURAÇÕES GERAIS
+========================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    font-family: var(--font-main);
+    font-size: var(--font-size-base);
+
+    background-color: var(--color-background);
+
+    background-image:
+        linear-gradient(
+            rgba(234, 245, 250, 0.16),
+            rgba(234, 245, 250, 0.16)
+        ),
+        var(--app-background-image);
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    color: var(--color-text);
+
+    transition:
+        background-color var(--transition-normal),
+        color var(--transition-normal);
+}
+
+
+/* =========================================
+   6. FUNDO — MODO NOITE
+========================================= */
+
+[data-theme="dark"] body {
+
+    background-image:
+        linear-gradient(
+            rgba(23, 25, 29, 0.22),
+            rgba(23, 25, 29, 0.22)
+        ),
+        var(--app-background-image);
+}
+
+
+/* =========================================
+   7. ELEMENTOS GLOBAIS
+========================================= */
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    color: var(--color-text);
+}
+
+input,
+textarea,
+select {
+    color: var(--color-text);
+}
+
+
+/* =========================================
+   8. ACESSIBILIDADE
+========================================= */
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   9. SELEÇÃO DE TEXTO
+========================================= */
+
+::selection {
+    background-color: var(--color-accent);
+    color: #173247;
+}
+
+
+/* =========================================
+   10. TRANSIÇÕES DOS COMPONENTES
+========================================= */
+
+button,
+a,
+input,
+textarea,
+select,
+.card,
+.stat-card {
+    transition:
+        background-color var(--transition-normal),
+        color var(--transition-normal),
+        border-color var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+
+/* =========================================
+   11. ACESSIBILIDADE — MOVIMENTO
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}

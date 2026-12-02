@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="TaskFlow — organiza as tuas tarefas num calendário simples e elegante.">
+
+    <meta name="theme-color" content="#087F91">
+
+    <title>Calendário | TaskFlow</title>
+
+    <!-- CSS GLOBAL: TEMAS E FUNDOS -->
+    <link rel="stylesheet" href="../../CSS/global.css">
+
+    <!-- CSS DO CALENDÁRIO -->
+    <link rel="stylesheet" href="CSS/calendario.css">
+
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+
+            <a href="../../index.html" class="brand">
+                <span class="brand-icon">T</span>
+
+                <span class="brand-name">
+                    Task<span>Flow</span>
+                </span>
+            </a>
+
+            <div class="sidebar-label">
+                ESPAÇO DE TRABALHO
+            </div>
+
+            <nav class="sidebar-navigation">
+
+                <a href="../../index.html" class="nav-link">
+                    <span class="nav-icon">⌂</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="../Tarefas/tarefas.html" class="nav-link">
+                    <span class="nav-icon">☷</span>
+                    <span>Minhas tarefas</span>
+                </a>
+
+                <a href="calendario.html" class="nav-link active"
+                    aria-current="page">
+                    <span class="nav-icon">▦</span>
+                    <span>Calendário</span>
+                </a>
+
+                <a href="../Estatísticas/estatisticas.html" class="nav-link">
+    <span class="nav-icon">▥</span>
+    <span>Estatísticas</span>
+</a>
+
+            </nav>
+
+            <div class="sidebar-label">
+                PREFERÊNCIAS
+            </div>
+
+            <nav class="sidebar-navigation">
+
+                <a href="../Personalização/personalizacao.html"
+                    class="nav-link">
+                    <span class="nav-icon">✧</span>
+                    <span>Personalizar</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-message">
+                    <span>Pequenos passos.</span>
+                    <strong>Grandes conquistas.</strong>
+                    <span class="message-decoration">✦</span>
+                </div>
+
+                <div class="sidebar-footer">
+                    <span class="status-indicator"></span>
+                    <span>O teu espaço de produtividade</span>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
+
+            <!-- CABEÇALHO -->
+            <header class="topbar">
+
+                <div class="page-context">
+                    <span class="context-label">PLANEAMENTO</span>
+                    <span class="context-title">Calendário</span>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button
+                        class="icon-button"
+                        id="theme-toggle"
+                        type="button"
+                        aria-label="Alternar tema"
+                        title="Alternar tema">
+                        ☾
+                    </button>
+
+                    <a
+                        href="../Personalização/personalizacao.html"
+                        class="profile-button"
+                        aria-label="Personalizar perfil">
+                        <span>JC</span>
+                    </a>
+
+                </div>
+
+            </header>
+
+
+            <!-- INTRODUÇÃO -->
+            <section class="calendar-intro">
+
+                <div>
+                    <span class="section-eyebrow">
+                        ORGANIZA O TEU TEMPO
+                    </span>
+
+                    <h1>O teu calendário</h1>
+
+                    <p>
+                        Planeia os teus dias, acompanha as tuas tarefas
+                        e mantém tudo sob controlo.
+                    </p>
+                </div>
+
+                <a
+                    href="../Tarefas/tarefas.html"
+                    class="calendar-add-link">
+                    + Criar tarefa
+                </a>
+
+            </section>
+
+
+            <!-- RESUMO DO CALENDÁRIO -->
+            <div class="calendar-summary">
+
+                <div class="calendar-summary-card">
+
+                    <span class="summary-icon">📅</span>
+
+                    <div>
+                        <span>Tarefas deste mês</span>
+                        <strong id="month-task-count">0</strong>
+                    </div>
+
+                </div>
+
+                <div class="calendar-summary-card">
+
+                    <span class="summary-icon">✓</span>
+
+                    <div>
+                        <span>Concluídas</span>
+                        <strong id="month-completed-count">0</strong>
+                    </div>
+
+                </div>
+
+                <div class="calendar-summary-card">
+
+                    <span class="summary-icon">◷</span>
+
+                    <div>
+                        <span>Pendentes</span>
+                        <strong id="month-pending-count">0</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ÁREA DO CALENDÁRIO -->
+            <section class="calendar-layout">
+
+                <!-- CALENDÁRIO MENSAL -->
+                <div class="calendar-panel">
+
+                    <div class="calendar-heading">
+
+                        <div>
+                            <span class="section-eyebrow">
+                                VISÃO MENSAL
+                            </span>
+
+                            <h2 id="calendar-month-title">
+                                Mês e ano
+                            </h2>
+                        </div>
+
+                        <div class="calendar-navigation">
+
+                            <button
+                                type="button"
+                                id="previous-month"
+                                class="calendar-nav-button"
+                                aria-label="Mês anterior">
+                                ‹
+                            </button>
+
+                            <button
+                                type="button"
+                                id="today-button"
+                                class="calendar-today-button">
+                                Hoje
+                            </button>
+
+                            <button
+                                type="button"
+                                id="next-month"
+                                class="calendar-nav-button"
+                                aria-label="Mês seguinte">
+                                ›
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DIAS DA SEMANA -->
+                    <div class="calendar-weekdays" aria-hidden="true">
+
+                        <span>Seg</span>
+                        <span>Ter</span>
+                        <span>Qua</span>
+                        <span>Qui</span>
+                        <span>Sex</span>
+                        <span>Sáb</span>
+                        <span>Dom</span>
+
+                    </div>
+
+
+                    <!-- DIAS GERADOS PELO JAVASCRIPT -->
+                    <div
+                        id="calendar-days"
+                        class="calendar-days"
+                        role="group"
+                        aria-label="Dias do mês">
+
+                    </div>
+
+
+                    <!-- LEGENDA -->
+                    <div class="calendar-legend">
+
+                        <span>
+                            <i class="legend-dot today-dot"></i>
+                            Hoje
+                        </span>
+
+                        <span>
+                            <i class="legend-dot pending-dot"></i>
+                            Tarefas pendentes
+                        </span>
+
+                        <span>
+                            <i class="legend-dot completed-dot"></i>
+                            Tarefas concluídas
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PAINEL DO DIA SELECIONADO -->
+                <aside class="selected-day-panel">
+
+                    <div class="selected-day-heading">
+
+                        <span class="section-eyebrow">
+                            A TUA AGENDA
+                        </span>
+
+                        <h2 id="selected-day-title">
+                            Seleciona um dia
+                        </h2>
+
+                        <p id="selected-day-description">
+                            Consulta as atividades planeadas para esse dia.
+                        </p>
+
+                    </div>
+
+
+                    <!-- LISTA DE TAREFAS DO DIA -->
+                    <div
+                        id="selected-day-tasks"
+                        class="selected-day-tasks"
+                        aria-live="polite">
+
+                        <div class="calendar-empty-state">
+
+                            <span>✦</span>
+
+                            <p>
+                                Escolhe um dia no calendário
+                                para veres as tuas tarefas.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <a
+                        href="../Tarefas/tarefas.html"
+                        class="selected-day-link">
+                        Gerir as minhas tarefas →
+                    </a>
+
+                </aside>
+
+            </section>
+
+
+            <!-- RODAPÉ -->
+            <footer class="main-footer">
+
+                <span>© 2026 TaskFlow</span>
+
+                <span>Organiza. Planeia. Conclui.</span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT GLOBAL: TEMA E FUNDO -->
+    <script src="../../JS/global.js" defer></script>
+
+    <!-- JAVASCRIPT DO CALENDÁRIO -->
+    <script src="JS/calendario.js" defer></script>
+
+    <!-- ASSISTENTE GLOBAL TASKFLOW -->
+    <script src="../../JS/assistant-widget.js" defer></script>
+    <script src="../../JS/assistant.js" defer></script>
+
+</body>
+</html>
